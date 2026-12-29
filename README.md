@@ -1,5 +1,7 @@
 # Álgebra Linear Computacional: códigos
 
+**Português** | [English](#english)
+
 Códigos da coleção *Álgebra Linear Computacional*, de Antonio Castelo Filho.
 
 | Pasta | Volume |
@@ -8,6 +10,9 @@ Códigos da coleção *Álgebra Linear Computacional*, de Antonio Castelo Filho.
 | [`volume2`](volume2) | Autovalores e Valores Singulares |
 | [`volume3`](volume3) | Métodos Iterativos |
 | [`volume4`](volume4) | Softwares e Indicações de Uso |
+
+Os códigos da edição em inglês estão na pasta [`en`](en), com a mesma divisão por volume. Por enquanto, ela tem o
+Volume 1.
 
 O [índice](INDICE.md) relaciona cada código impresso nos livros com o seu arquivo.
 
@@ -73,7 +78,11 @@ Na pasta principal,
 ```
 python3 testa_tudo.py          # todos os volumes
 python3 testa_tudo.py 2 3      # só os Volumes 2 e 3
+python3 compara_edicoes.py     # compara as edições em português e em inglês
 ```
+
+O último programa confere que cada função é a mesma nas duas línguas, a menos dos nomes, das descrições e dos
+comentários, e que os programas que refazem as tabelas escrevem os mesmos números.
 
 ## Números diferentes dos do livro
 
@@ -84,3 +93,48 @@ Volume 4 dependem ainda mais. As conclusões do texto não devem mudar. Se mudar
 
 Os códigos podem ser usados livremente, nos termos da [licença MIT](LICENSE). A licença vale para os códigos, e
 não para o texto dos livros. Para citar, veja [`CITATION.cff`](CITATION.cff).
+
+---
+
+## English
+
+Codes of the collection *Computational Linear Algebra*, by Antonio Castelo Filho. The collection has an edition in
+Portuguese and one in English, and this repository serves both. The codes of the English edition are in the folder
+[`en`](en), with one folder for each volume, and their [index](en/INDEX.md) relates each code printed in the books to
+its file. For now, the folder has Volume 1, *Special Matrices and Matrix Decompositions*. The codes of Volumes 2, 3,
+and 4 are in the folders in Portuguese until the translation is ready.
+
+The codes were written to be read alongside the text. They are short and do not compete with professional libraries.
+
+**Installation.** Download the folder (button *Code*, *Download ZIP*) or use git, and install three libraries. Python
+3.10 or newer is required.
+
+```
+git clone https://github.com/antoniocastelofilho/algebra-linear-computacional
+python3 -m pip install -r requirements.txt
+```
+
+**Use.** Go to the folder of the codes of the volume and call Python:
+
+```
+cd en/volume1/Codes/python
+python3
+```
+
+```python
+import numpy as np
+from special_matrices import *
+
+A = np.array([[4., 1, 0], [1, 3, 1], [0, 1, 2]])
+R = simple_cholesky(A)
+```
+
+**Tests.** In the main folder, `python3 testa_tudo.py en` recomputes the tables and figures of the English edition, and
+`python3 compara_edicoes.py` checks that the two editions have the same functions, except for names, descriptions, and
+comments, and give the same numbers.
+
+The last digits of a rounding error depend on the computer and on the version of the libraries. The conclusions of the
+text should not change. If they do, let us know.
+
+**License.** The codes can be used freely, under the terms of the [MIT license](LICENSE). The license covers the codes,
+and not the text of the books. To cite them, see [`CITATION.cff`](CITATION.cff).
