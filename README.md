@@ -29,7 +29,7 @@ Cada volume tem um `README.md` com os seus programas.
 Baixe a pasta (botão *Code*, *Download ZIP*) ou use o git:
 
 ```
-git clone ENDEREÇO-DO-REPOSITÓRIO
+git clone https://github.com/antoniocastelofilho/algebra-linear-computacional
 ```
 
 Para os Volumes 1, 2 e 3 bastam o Python 3.10 ou mais novo e três bibliotecas:

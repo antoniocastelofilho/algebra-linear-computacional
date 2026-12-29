@@ -15,5 +15,7 @@ def cg_amg(A, b, tol=1e-8, kmax=200):
                      callback=passos.append)
     if info != 0:
         print("aviso: não convergiu; info =", info)
-    r = np.linalg.norm(b - A @ x) / np.linalg.norm(b)
+    r = np.linalg.norm(b - A @ x)
+    if r > 0:                        # r = 0 se b = 0
+        r /= np.linalg.norm(b)
     return x, len(passos), r

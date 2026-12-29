@@ -21,6 +21,8 @@ z, k = gc_paralelo(c, 1e-12)
 z = np.concatenate(com.allgather(z[1:-1].copy())).ravel()
 assert np.linalg.norm(z - y) < 1e-8*np.linalg.norm(y)
 
+z, k = gc_paralelo(0*c); assert k == 0 and abs(z).max() == 0   # b = 0
+
 from resolve_blocos import resolve_blocos
 from rigidos import rigidos
 from problema_koyna import problema

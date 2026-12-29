@@ -15,6 +15,8 @@ def lu_blocos(A, b):
             r = k + np.argmax(np.abs(A[k:, k]))
             A[[k, r]] = A[[r, k]]        # T_{k,r} A
             p[[k, r]] = p[[r, k]]
+            if A[k, k] == 0:
+                raise ValueError(f"pivô nulo: {k}")
             A[k+1:, k] /= A[k, k]
             v = A[k, k+1:f]
             A[k+1:, k+1:f] -= np.outer(A[k+1:, k], v)

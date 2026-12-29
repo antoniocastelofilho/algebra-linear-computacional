@@ -7,6 +7,7 @@ import scipy.fft
 import scipy.linalg as sl
 import scipy.sparse as sp
 import scipy.sparse.linalg as ssl
+from svd_sorteada import svd_sorteada
 
 nm = np.linalg.norm; g = np.random.default_rng(0)
 
@@ -28,19 +29,13 @@ def poisson():
         t, x = cron(cg_amg, A, b); print(f"   cg_amg {t:.2f} {r(x[0])} passos {x[1]}", flush=True)
 
 
-def svd_sorteada(X, k, p=10, q=1):
-    Q = np.linalg.qr(X @ g.standard_normal((X.shape[1], k + p)))[0]
-    for _ in range(q): Q = np.linalg.qr(X @ np.linalg.qr(X.T @ Q)[0])[0]
-    U, s, Vt = sl.svd(Q.T @ X, full_matrices=False); return (Q @ U)[:, :k], s[:k], Vt[:k]
-
-
 def pca():
     m, n, k = 50000, 1000, 10; s = 1000*0.6**np.arange(k)
     X = np.linalg.qr(g.standard_normal((m, k)))[0]*s @ np.linalg.qr(g.standard_normal((n, k)))[0].T + 0.01*g.standard_normal((m, n))
     t, (U, S, V) = cron(sl.svd, X, full_matrices=False); print(f"gesdd {t:.2f}; sigma {S[[0, 9, 10, -1]].round(3)}", flush=True)
     t, w = cron(lambda: sl.eigh(X.T @ X)); w = np.sqrt(w[0][::-1]); print(f"X^T X, eigh {t:.2f} erro rel. dos 10 {abs(w[:k]/S[:k] - 1).max():.0e}", flush=True)
     t, w = cron(ssl.svds, X, k); print(f"svds {t:.2f} erro {abs(np.sort(w[1])[::-1]/S[:k] - 1).max():.0e}", flush=True)
-    for q in (0, 1, 2): t, w = cron(svd_sorteada, X, k, q=q); print(f"sorteada q={q} {t:.2f} erro {abs(w[1]/S[:k] - 1).max():.0e}", flush=True)
+    for q in (0, 1, 2): t, w = min((cron(svd_sorteada, X, k, q=q) for _ in range(3)), key=lambda p: p[0]); print(f"sorteada q={q} {t:.2f} erro {abs(w[1]/S[:k] - 1).max():.0e}", flush=True)
 
 
 def pagerank(grupos=1):

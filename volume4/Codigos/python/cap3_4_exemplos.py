@@ -1,5 +1,5 @@
 """Reproduz os números dos capítulos 3 e 4 do volume 4.
-Uso: python3 cap3_4_exemplos.py [3a 3b 3c 3d 3e 4a 4b 4c 4d]"""
+Uso: python3 cap3_4_exemplos.py [3a 3b 3c 3d 3e 3f 4a 4b 4c 4d]"""
 import sys
 import warnings
 import numpy as np
@@ -42,6 +42,17 @@ def p3e():
     n = 4000; A = g.standard_normal((n, n)); S = A + A.T; C = A @ A.T; b = g.standard_normal(n); from scipy.linalg import lapack
     lw = int(lapack.dsysv_lwork(n)[0]); print("3e n=4000: gesv", round(mede(lapack.dgesv, A, b, vezes=2), 3), "sysv", round(mede(lambda: lapack.dsysv(S, b, lwork=lw), vezes=2), 3), "sysv sem lwork", round(mede(lambda: lapack.dsysv(S, b, lwork=1), vezes=1), 3), "posv", round(mede(lapack.dposv, C, b, vezes=2), 3))
     print("   info: posv em matriz indefinida ->", lapack.dposv(S, b)[2], " gesv singular ->", lapack.dgesv(np.ones((3, 3)), np.ones(3))[3])
+
+
+def p3f():
+    from precisao_mista import precisao_mista as mista
+    print("3f precisão mista: tempo (dupla, mista, só a LU em simples); erros por condição")
+    for n in (2000, 4000, 6000):
+        A = g.standard_normal((n, n)); b = A.sum(1); print("  ", n, [round(mede(f, vezes=4), 3) for f in (lambda: sl.lu_solve(sl.lu_factor(A), b), lambda: mista(A, b), lambda: sl.lu_factor(np.float32(A)))], "correções", mista(A, b)[1], flush=True)
+    n = 1000; Q, W = (np.linalg.qr(g.standard_normal((n, n)))[0] for _ in range(2))
+    for e in (2, 4, 6, 7, 8):
+        A = Q*np.logspace(0, -e, n) @ W.T; b = A.sum(1); x, k = mista(A, b); E = lambda x: f"{abs(x - 1).max():.0e}"
+        print("   kappa 1e", e, "simples", E(sl.lu_solve(sl.lu_factor(np.float32(A)), np.float32(b))), "mista", E(x), "dupla", E(np.linalg.solve(A, b)), "correções", k)
 
 
 def p4a():

@@ -11,8 +11,9 @@ Em `Codigos/python`, uma função por arquivo, e mais estes programas:
 - `teste_vol4.py` testa as funções, e `teste_paralelo.py`, as que usam MPI: `mpiexec -n 4 python3 teste_paralelo.py`.
 - `cap1_2_exemplos.py`, `cap3_4_exemplos.py`, `cap5_exemplos.py` e `cap6_exemplos.py` refazem as medidas. Dê o nome da
   parte, como em `python3 cap1_2_exemplos.py 2b`.
-- `cap7_exemplos.py`, `cap7_slepc.py`, `cap8_exemplos.py`, `cap9_koyna.py`, `cap9_modos.py` e `cap9_exemplos.py` fazem o
+- `cap7_exemplos.py`, `cap7_slepc.py`, `cap7_svd.py`, `cap8_exemplos.py`, `cap9_koyna.py`, `cap9_modos.py` e `cap9_exemplos.py` fazem o
   mesmo para os últimos capítulos. O uso está no início de cada arquivo.
+- `figuras_vol4.py` refaz as figuras dos Capítulos 2, 5 e 6, e `figura_koyna.py`, a do Capítulo 9. Precisam da Matplotlib.
 - `resolve_xp.py` funciona com a NumPy ou com a CuPy. Não foi testado com a CuPy, por falta de uma placa gráfica.
 
 Os tempos do livro foram medidos em um processador Xeon virtual de 4 núcleos, com 15 GB de memória, em dezembro de 2026.

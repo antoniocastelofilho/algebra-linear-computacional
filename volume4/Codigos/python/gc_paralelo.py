@@ -29,6 +29,8 @@ def gc_paralelo(b, tol=1e-8, kmax=2000):
     r = b[1:-1].copy()
     q = b.copy()                 # direção, com vizinhos
     rr = r0 = escalar(r, r)
+    if r0 == 0:                  # b = 0
+        return x, 0
     for k in range(1, kmax + 1):
         w = produto(q)
         t = rr/escalar(q[1:-1], w)

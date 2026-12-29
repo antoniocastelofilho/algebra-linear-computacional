@@ -79,6 +79,32 @@ assert r < 1e-7 and k < 30 and nm(A @ x - b) < 1e-6
 w = np.linalg.eigvalsh(A.toarray())
 for s in (0.01, 0.2, 1.23, 4.01, 9.0):
     assert conta_autovalores(A, s) == (w < s).sum()
+z = np.zeros(900)                          # b = 0, sem NaN
+x, k, r = cg_amg(A, z); assert r == 0 and nm(x) == 0
+assert confere(np.eye(3), np.zeros(3), np.zeros(3))[::2] == (0, 0)
+x = subst_compilada(np.array([[2, 1], [0, 4]]), np.array([1, 1]))
+assert nm(x - [0.375, 0.25]) < 1e-15       # inteiros
+try:
+    lu_blocos(np.zeros((3, 3)), 2); assert False
+except ValueError:
+    pass
+
+from fatora_melhor import fatora_melhor
+from precisao_mista import precisao_mista
+from svd_sorteada import svd_sorteada
+P = A.copy(); P.data = P.data*(1 + 1e-15*g.random(len(P.data)))
+Z = sp.random_array((40, 900), density=.02, rng=g)   # ponto de sela
+Z = Z + sp.eye_array(40, 900)
+K = sp.block_array([[A, Z.T], [Z, None]])
+for B in (A, P, A - 0.5*sp.eye_array(900), R, K):
+    b = g.random(B.shape[0]); assert nm(B @ fatora_melhor(B)(b) - b) < 1e-8
+M1 = M0 = g.random((60, 60)); b = M1 @ np.ones(60)
+x, k = precisao_mista(M1, b); assert abs(x - 1).max() < 1e-10 and 0 < k < 9
+x, k = precisao_mista(M1, 0*b); assert k == 0 and nm(x) == 0
+H = sl.hilbert(9); assert precisao_mista(H, H @ np.ones(9))[1] == -1
+X = np.linalg.qr(g.random((200, 5)))[0]*[9, 5, 3, 2, 1.] @ np.linalg.qr(g.random((80, 5)))[0].T
+U, s, Vt = svd_sorteada(X, 3)
+assert nm(s - [9, 5, 3]) < 1e-12 and nm(X @ Vt.T - U*s) < 1e-12
 x = resolve_xp(M0 := g.random((60, 60)), M0 @ np.ones(60))
 assert abs(x - 1).max() < 1e-10
 print("teste_vol4: ok")

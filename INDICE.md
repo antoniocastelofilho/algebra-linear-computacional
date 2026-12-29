@@ -227,6 +227,7 @@ A última coluna aponta a versão em MATLAB/Octave, quando existe.
 | 3.2 | Um sistema de ordem $3$, em Fortran | [resolve.f90](volume4/Codigos/fortran/resolve.f90) |  |
 | 3.3 | O mesmo sistema, em C | [resolve.c](volume4/Codigos/c/resolve.c) |  |
 | 3.4 | O mesmo sistema, em C++, com a Eigen | [resolve_eigen.cpp](volume4/Codigos/c/resolve_eigen.cpp) |  |
+| 3.5 | Sistema linear em precisão mista | [precisao_mista.py](volume4/Codigos/python/precisao_mista.py) |  |
 | 4.1 | Substituição regressiva compilada pela Numba | [subst_compilada.py](volume4/Codigos/python/subst_compilada.py) |  |
 | 5.1 | Montagem de uma matriz a partir das ligações | [monta_arestas.py](volume4/Codigos/python/monta_arestas.py) |  |
 | 5.2 | Decomposição de uma matriz esparsa | [fatora_esparsa.py](volume4/Codigos/python/fatora_esparsa.py) |  |
@@ -240,9 +241,11 @@ A última coluna aponta a versão em MATLAB/Octave, quando existe.
 | 8.1 | Gradientes conjugados com MPI | [gc_paralelo.py](volume4/Codigos/python/gc_paralelo.py) |  |
 | 8.2 | A matriz repartida entre os processos | [resolve_scalapack.f90](volume4/Codigos/fortran/resolve_scalapack.f90) |  |
 | 8.3 | O mesmo programa no processador e na placa | [resolve_xp.py](volume4/Codigos/python/resolve_xp.py) |  |
-| 9.1 | Os seis movimentos rígidos | [rigidos.py](volume4/Codigos/python/rigidos.py) |  |
-| 9.2 | Um sistema com blocos e movimentos rígidos, pela PETSc | [resolve_blocos.py](volume4/Codigos/python/resolve_blocos.py) |  |
-| 9.3 | Bloco e movimentos rígidos na MueLu | [koyna_muelu.cpp](volume4/Codigos/trilinos/koyna_muelu.cpp) |  |
+| 9.1 | Decomposição esparsa, com tolerância na simetria | [fatora_melhor.py](volume4/Codigos/python/fatora_melhor.py) |  |
+| 9.2 | Os seis movimentos rígidos | [rigidos.py](volume4/Codigos/python/rigidos.py) |  |
+| 9.3 | Um sistema com blocos e movimentos rígidos, pela PETSc | [resolve_blocos.py](volume4/Codigos/python/resolve_blocos.py) |  |
+| 9.4 | Bloco e movimentos rígidos na MueLu | [koyna_muelu.cpp](volume4/Codigos/trilinos/koyna_muelu.cpp) |  |
+| 9.5 | SVD sorteada | [svd_sorteada.py](volume4/Codigos/python/svd_sorteada.py) |  |
 
 ### Só no repositório
 
@@ -254,11 +257,13 @@ A última coluna aponta a versão em MATLAB/Octave, quando existe.
 | [cap6_exemplos.py](volume4/Codigos/python/cap6_exemplos.py) | Reproduz os números do capítulo 6 do volume 4 |
 | [cap7_exemplos.py](volume4/Codigos/python/cap7_exemplos.py) | Reproduz os números da PETSc e da SLEPc no capítulo 7 |
 | [cap7_slepc.py](volume4/Codigos/python/cap7_slepc.py) | Reproduz os números da SLEPc no capítulo 7 |
+| [cap7_svd.py](volume4/Codigos/python/cap7_svd.py) | Os menores valores singulares pela SLEPc, capítulo 7 |
 | [cap8_exemplos.py](volume4/Codigos/python/cap8_exemplos.py) | Refaz as medidas do capítulo 8 |
 | [cap9_exemplos.py](volume4/Codigos/python/cap9_exemplos.py) | Refaz as medidas da segunda metade do capítulo 9 |
 | [cap9_koyna.py](volume4/Codigos/python/cap9_koyna.py) | Medidas da barragem de Koyna, capítulo 9 |
 | [cap9_modos.py](volume4/Codigos/python/cap9_modos.py) | Frequências da barragem de Koyna em 3D pela SLEPc |
 | [figura_koyna.py](volume4/Codigos/python/figura_koyna.py) | Figura do capítulo 9: malha com n = 7 e os dois primeiros modos |
+| [figuras_vol4.py](volume4/Codigos/python/figuras_vol4.py) | Figuras dos capítulos 2, 5 e 6 do volume 4 |
 | [grava_matriz.py](volume4/Codigos/python/grava_matriz.py) | Grava a barragem de Koyna em um arquivo binário, para o programa em C++ |
 | [malha_3d.py](volume4/Codigos/python/malha_3d.py) | Malha de hexaedros de um trecho de comprimento L da barragem de Koyna, sobre um bloco de rocha |
 | [malha_cubo.py](volume4/Codigos/python/malha_cubo.py) | Matriz de -div(c grad u), sem o fator 1/h\^2, numa malha com forma = (n1, n2) ou (n1, n2, n3) |

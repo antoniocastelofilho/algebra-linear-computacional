@@ -15,5 +15,6 @@ def confere(A, b, x):
     lu, p, info = lapack.dgetrf(A)       # P A = L U
     rc, info = lapack.dgecon(lu, nA, norm="I")
     kappa = 1 / rc if rc > 0 else np.inf
-    cota = kappa * nr / (nA * nx)
-    return nr / (nA * nx + nb), kappa, cota
+    eta = nr / (nA * nx + nb) if nr > 0 else 0.0
+    cota = kappa * nr / (nA * nx) if nr > 0 else 0.0
+    return eta, kappa, cota

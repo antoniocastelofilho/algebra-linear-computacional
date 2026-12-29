@@ -1,5 +1,5 @@
 """Reproduz os números do capítulo 6 do volume 4.
-Uso: python3 cap6_exemplos.py [6a 6b 6c 6d 6e 6f 6g 6h]"""
+Uso: python3 cap6_exemplos.py [6a 6b 6c 6d 6e 6f 6g 6h 6i 6j]"""
 import sys
 import time
 import warnings
@@ -109,6 +109,14 @@ def p6h():
     print("6h sem montar a matriz, 100^3"); m = 100; A = malha_cubo((m,)*3); n = m**3; x = g.random(n)
     def prod(x): X = np.pad(x.reshape(m, m, m), 1); return (6*X[1:-1, 1:-1, 1:-1] - X[2:, 1:-1, 1:-1] - X[:-2, 1:-1, 1:-1] - X[1:-1, 2:, 1:-1] - X[1:-1, :-2, 1:-1] - X[1:-1, 1:-1, 2:] - X[1:-1, 1:-1, :-2]).ravel()
     print("   dif", nm(prod(x)-A@x), "csr", round(mede(lambda: A @ x)*1e3, 1), "ms; fatias", round(mede(prod, x)*1e3, 1), "ms; memória csr MB", round((A.data.nbytes + A.indices.nbytes + A.indptr.nbytes)/1e6))
+
+
+def p6j():
+    print("6j bicgstab sem precondicionador, com o último algarismo de b alterado: resíduo verdadeiro/info")
+    for eps in (3e-3, 1e-4):
+        A = conv(200, eps); L = []
+        for k in range(8): b = 1 + (k > 0)*2.2e-16*g.integers(-1, 2, 40000); x, i = ssl.bicgstab(A, b, rtol=1e-8, maxiter=5000); L.append(f"{nm(b - A @ x)/nm(b):.0e}/{i}")
+        print("  ", eps, L)
 
 
 if __name__ == "__main__":

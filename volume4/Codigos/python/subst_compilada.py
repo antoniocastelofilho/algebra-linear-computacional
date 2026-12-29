@@ -8,7 +8,7 @@ def subst_compilada(U, b):
     laços compilados pela Numba.
     """
     n = len(b)
-    x = b.copy()
+    x = b.astype(np.float64)         # copia, sem inteiros
     for i in range(n - 1, -1, -1):
         for j in range(i + 1, n):
             x[i] -= U[i, j] * x[j]
