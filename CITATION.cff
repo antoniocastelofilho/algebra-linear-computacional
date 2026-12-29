@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Se usar estes códigos, cite-os como abaixo."
+title: "Álgebra Linear Computacional: códigos da coleção"
+type: software
+authors:
+  - family-names: "Castelo Filho"
+    given-names: "Antonio"
+license: MIT
+# repository-code: "endereço do repositório"

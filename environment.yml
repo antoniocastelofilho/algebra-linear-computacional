@@ -1,0 +1,17 @@
+name: alc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy
+  - scipy
+  - matplotlib
+  # daqui em diante, só o Volume 4
+  - numba
+  - threadpoolctl
+  - pyamg
+  - scikit-sparse>=0.5
+  - python-mumps
+  - mpi4py
+  - petsc4py
+  - slepc4py

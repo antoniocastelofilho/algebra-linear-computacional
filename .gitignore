@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+a.out
+*.o
+*.bin
+# figuras refeitas pelos programas
+volume*/Figuras/*
+!volume*/Figuras/LEIAME.md
