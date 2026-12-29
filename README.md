@@ -11,8 +11,7 @@ Códigos da coleção *Álgebra Linear Computacional*, de Antonio Castelo Filho.
 | [`volume3`](volume3) | Métodos Iterativos |
 | [`volume4`](volume4) | Softwares e Indicações de Uso |
 
-Os códigos da edição em inglês estão na pasta [`en`](en), com a mesma divisão por volume. Por enquanto, ela tem o
-Volume 1.
+Os códigos da edição em inglês estão na pasta [`en`](en), com a mesma divisão por volume.
 
 O [índice](INDICE.md) relaciona cada código impresso nos livros com o seu arquivo.
 
@@ -101,10 +100,17 @@ não para o texto dos livros. Para citar, veja [`CITATION.cff`](CITATION.cff).
 Codes of the collection *Computational Linear Algebra*, by Antonio Castelo Filho. The collection has an edition in
 Portuguese and one in English, and this repository serves both. The codes of the English edition are in the folder
 [`en`](en), with one folder for each volume, and their [index](en/INDEX.md) relates each code printed in the books to
-its file. For now, the folder has Volume 1, *Special Matrices and Matrix Decompositions*. The codes of Volumes 2, 3,
-and 4 are in the folders in Portuguese until the translation is ready.
+its file.
 
-The codes were written to be read alongside the text. They are short and do not compete with professional libraries.
+| Folder | Volume |
+|---|---|
+| [`en/volume1`](en/volume1) | Special Matrices and Matrix Decompositions |
+| [`en/volume2`](en/volume2) | Eigenvalues and Singular Values |
+| [`en/volume3`](en/volume3) | Iterative Methods |
+| [`en/volume4`](en/volume4) | Numerical Software in Practice |
+
+In the first three volumes, the codes were written to be read alongside the text. They are short and do not compete
+with professional libraries, which are the subject of Volume 4.
 
 **Installation.** Download the folder (button *Code*, *Download ZIP*) or use git, and install three libraries. Python
 3.10 or newer is required.
@@ -112,6 +118,13 @@ The codes were written to be read alongside the text. They are short and do not 
 ```
 git clone https://github.com/antoniocastelofilho/algebra-linear-computacional
 python3 -m pip install -r requirements.txt
+```
+
+Volume 4 also uses PETSc, SLEPc, MUMPS, and other programs. The simplest path is conda-forge:
+
+```
+conda env create -f environment.yml
+conda activate alc
 ```
 
 **Use.** Go to the folder of the codes of the volume and call Python:
@@ -133,8 +146,8 @@ R = simple_cholesky(A)
 `python3 compara_edicoes.py` checks that the two editions have the same functions, except for names, descriptions, and
 comments, and give the same numbers.
 
-The last digits of a rounding error depend on the computer and on the version of the libraries. The conclusions of the
-text should not change. If they do, let us know.
+The last digits of a rounding error depend on the computer and on the version of the libraries. The times of Volume 4
+depend on them even more. The conclusions of the text should not change. If they do, let us know.
 
 **License.** The codes can be used freely, under the terms of the [MIT license](LICENSE). The license covers the codes,
 and not the text of the books. To cite them, see [`CITATION.cff`](CITATION.cff).

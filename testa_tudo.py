@@ -18,9 +18,16 @@ TESTES = {'1': ['reproduz_tabelas'],
           '3': ['teste_cap1', 'teste_cap2_3', 'teste_cap4_5', 'teste_cap6_7',
                 'teste_cap8_9', 'teste_koyna', 'teste_cilindro'],
           '4': ['teste_vol4', 'teste_paralelo'],
-          'en': ['volume1/reproduce_tables']}
+          'en': ['volume1/reproduce_tables', 'volume2/test_volume2',
+                 'volume3/test_chap1', 'volume3/test_chap2_3',
+                 'volume3/test_chap4_5', 'volume3/test_chap6_7',
+                 'volume3/test_chap8_9', 'volume3/test_koyna',
+                 'volume3/test_cylinder', 'volume4/test_vol4',
+                 'volume4/test_parallel']}
 PEDEM = {'teste_vol4': ['numba', 'threadpoolctl', 'pyamg', 'sksparse', 'mumps'],
          'teste_paralelo': ['mpi4py', 'petsc4py', 'slepc4py']}
+PEDEM['volume4/test_vol4'] = PEDEM['teste_vol4']
+PEDEM['volume4/test_parallel'] = PEDEM['teste_paralelo']
 
 falhas = 0
 for vol in sys.argv[1:] or TESTES:
