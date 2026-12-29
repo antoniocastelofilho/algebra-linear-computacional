@@ -4,7 +4,7 @@ from scipy.linalg import solve_triangular
 
 def lu_blocos(A, b):
     """P A = L U em blocos de b colunas. Devolve L e U
-    num só arranjo e a permutação p, com A[p] = L U.
+    em um só arranjo e a permutação p, com A[p] = L U.
     """
     A = np.array(A, dtype=float)
     n = A.shape[0]

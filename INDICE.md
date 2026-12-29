@@ -113,7 +113,7 @@ A última coluna aponta a versão em MATLAB/Octave, quando existe.
 | 7.4 | Autovalores próximos de uma translação | [inverte_desloca.py](volume2/Codigos/python/inverte_desloca.py) | [inverte_desloca.m](volume2/Codigos/matlab/inverte_desloca.m) |
 | 7.5 | Bidiagonalização de Lanczos | [bidiag_lanczos.py](volume2/Codigos/python/bidiag_lanczos.py) | [bidiag_lanczos.m](volume2/Codigos/matlab/bidiag_lanczos.m) |
 | 8.1 | Exponencial de uma matriz por escala e Padé | [expm_pade.py](volume2/Codigos/python/expm_pade.py) | [expm_pade.m](volume2/Codigos/matlab/expm_pade.m) |
-| 8.2 | Laplaciano discreto numa região qualquer | [laplaciano_regiao.py](volume2/Codigos/python/laplaciano_regiao.py) | [laplaciano_regiao.m](volume2/Codigos/matlab/laplaciano_regiao.m) |
+| 8.2 | Laplaciano discreto em uma região qualquer | [laplaciano_regiao.py](volume2/Codigos/python/laplaciano_regiao.py) | [laplaciano_regiao.m](volume2/Codigos/matlab/laplaciano_regiao.m) |
 | 8.3 | PageRank pelo método da potência | [pagerank_potencia.py](volume2/Codigos/python/pagerank_potencia.py) | [pagerank_potencia.m](volume2/Codigos/matlab/pagerank_potencia.m) |
 | 8.4 | Vetor de Fiedler | [fiedler.py](volume2/Codigos/python/fiedler.py) | [fiedler.m](volume2/Codigos/matlab/fiedler.m) |
 | 8.5 | Matriz de massa de uma malha, guardada como vetor | [massa_malha.py](volume2/Codigos/python/massa_malha.py) | [massa_malha.m](volume2/Codigos/matlab/massa_malha.m) |
@@ -266,7 +266,7 @@ A última coluna aponta a versão em MATLAB/Octave, quando existe.
 | [figuras_vol4.py](volume4/Codigos/python/figuras_vol4.py) | Figuras dos capítulos 2, 5 e 6 do volume 4 |
 | [grava_matriz.py](volume4/Codigos/python/grava_matriz.py) | Grava a barragem de Koyna em um arquivo binário, para o programa em C++ |
 | [malha_3d.py](volume4/Codigos/python/malha_3d.py) | Malha de hexaedros de um trecho de comprimento L da barragem de Koyna, sobre um bloco de rocha |
-| [malha_cubo.py](volume4/Codigos/python/malha_cubo.py) | Matriz de -div(c grad u), sem o fator 1/h\^2, numa malha com forma = (n1, n2) ou (n1, n2, n3) |
+| [malha_cubo.py](volume4/Codigos/python/malha_cubo.py) | Matriz de -div(c grad u), sem o fator 1/h\^2, em uma malha com forma = (n1, n2) ou (n1, n2, n3) |
 | [problema_koyna.py](volume4/Codigos/python/problema_koyna.py) | Sistema da barragem de Koyna em três dimensões |
 | [rigidez_3d.py](volume4/Codigos/python/rigidez_3d.py) | Matrizes de rigidez e de massa de uma malha de hexaedros com 8 vértices |
 | [teste_paralelo.py](volume4/Codigos/python/teste_paralelo.py) | Testes dos códigos dos capítulos 7 e 8 que usam MPI |

@@ -4,7 +4,7 @@ import numpy as np
 def svd_sorteada(X, k, p=10, q=1, semente=0):
     """Aproxima os k maiores valores singulares de X e
     os seus vetores, com k + p colunas sorteadas e q
-    passos do método das potências. Devolve U, s e V^T.
+    passos do método da potência. Devolve U, s e V^T.
     """
     g = np.random.default_rng(semente)
     Y = X @ g.standard_normal((X.shape[1], k + p))

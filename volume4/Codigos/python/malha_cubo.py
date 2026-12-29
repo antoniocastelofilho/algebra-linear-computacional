@@ -3,7 +3,7 @@ from monta_arestas import monta_arestas
 
 
 def malha_cubo(forma, coef=None):
-    """Matriz de -div(c grad u), sem o fator 1/h^2, numa malha
+    """Matriz de -div(c grad u), sem o fator 1/h^2, em uma malha
     com forma = (n1, n2) ou (n1, n2, n3). O arranjo coef traz
     o valor de c em cada ponto; no bordo, u = 0.
     """

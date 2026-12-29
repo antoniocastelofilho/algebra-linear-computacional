@@ -7,7 +7,7 @@ Uso, nesta pasta:
 
 As seções 'imagem', 'restauracao', 'preenchimento' e 'koyna'
 regravam imagens na pasta Figuras. Requer NumPy, SciPy e Matplotlib. Os
-últimos dígitos dos erros de arredondamento dependem do
+últimos algarismos dos erros de arredondamento dependem do
 computador e da versão das bibliotecas.
 """
 import sys

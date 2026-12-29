@@ -6,9 +6,9 @@ from scipy.linalg import solveh_banded
 
 def poisson2d(f, n):
     """Resolve -Laplaciano(u) = f em (0,1)^2, u = 0 na
-    fronteira, por diferenças finitas numa malha n x n de
-    pontos interiores. Devolve os valores U e a matriz
-    A."""
+    fronteira, por diferenças finitas em uma malha n x n
+    de pontos interiores. Devolve os valores U e a
+    matriz A."""
     h = 1 / (n + 1)
     t = np.arange(1, n + 1) * h
     T = sp.diags([-1.0, 2.0, -1.0], [-1, 0, 1], (n, n))
